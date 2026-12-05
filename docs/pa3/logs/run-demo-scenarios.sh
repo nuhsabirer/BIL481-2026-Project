@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Runs the four PA-3 demo scenarios against the current main jar and records real logs.
-# Usage: pa3-run.sh <yztr.jar> <output-dir>
+# Usage: bash run-demo-scenarios.sh <path/to/yztr.jar> <output-dir>
+# Uses the java on PATH; set JAVA=/path/to/java to use another one.
 set -u
 JAR="$1"; OUT="$2"
-JAVA="/c/Users/Nuh/tools/jdk-21.0.13.1+2/bin/java"
+JAVA="${JAVA:-java}"
 WORK="$(dirname "$OUT")/demo-work"
 rm -rf "$OUT" "$WORK"; mkdir -p "$OUT" "$WORK"
 DEMO="$WORK/demo-repo"; CACHE="$WORK/cache/metadata"
