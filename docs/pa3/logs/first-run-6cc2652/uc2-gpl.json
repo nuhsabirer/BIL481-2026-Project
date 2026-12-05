@@ -1,0 +1,28 @@
+{
+  "blocked" : true,
+  "exitCode" : 1,
+  "findings" : [ {
+    "category" : "LICENSE",
+    "ecosystem" : "npm",
+    "id" : "LIC-INCOMPATIBLE-GPL-3.0",
+    "message" : "License 'GPL-3.0' is incompatible with project license 'LicenseRef-Proprietary' under distribution mode DISTRIBUTED_BINARY.",
+    "package" : "gpl-demo-pkg",
+    "severity" : "HIGH",
+    "suppressed" : false,
+    "version" : "1.0.0"
+  }, {
+    "category" : "VULNERABILITY",
+    "ecosystem" : "npm",
+    "id" : "VULN-OFFLINE-SKIP",
+    "message" : "Skipped OSV lookup in offline mode; package not present in local H2 cache.",
+    "package" : "gpl-demo-pkg",
+    "severity" : "LOW",
+    "suppressed" : false,
+    "version" : "1.0.0"
+  } ],
+  "summary" : {
+    "active" : 2,
+    "suppressed" : 0,
+    "total" : 2
+  }
+}

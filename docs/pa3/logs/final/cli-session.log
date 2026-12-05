@@ -1,0 +1,110 @@
+yztr PA-3 demo session  2026-12-05 22:48:55 +0300
+jar: yztr-final.jar  sha256: 2ae457bffb95d32f
+java: openjdk version "21.0.13.1" 2026-11-17 LTS
+git: git version 2.56.1.windows.2
+
+demo repository commits:
+    f20aedc (tag: uc2-gpl, uc2-gpl) UC-2b: add GPL-3.0 package
+    f84c38a (tag: uc3, uc3) UC-3: add reqeusts and unpinned flask
+    15400dc (tag: uc2-mit, uc2-mit) UC-2a: add MIT package
+    115f55f (HEAD -> main, tag: base) base: lodash and numpy
+    a89cd67 (tag: uc1, uc1) UC-1: add cross-spawn 7.0.3
+
+### uc1-online
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head uc1 --files package-lock.json --policy policies/base.yml --json-out uc1.json --md-out uc1.md
+exit code: 1   elapsed: 3.91 s
+
+### uc1-offline-cached
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head uc1 --files package-lock.json --policy policies/base.yml --json-out uc1-offline.json --offline
+    <!-- yztr-report -->
+    ## yztr Supply Chain Risk Report
+    
+    **Status:** BLOCKED (Exit Code 1) | **Active Findings:** 3 | **Suppressed:** 0
+    
+    | Status | Severity | Category | Package | Finding ID | Details |
+    | :--- | :--- | :--- | :--- | :--- | :--- |
+    | ACTIVE | HIGH | VULNERABILITY | `npm:cross-spawn@7.0.3` | `GHSA-3xgq-45jj-v275` | Regular Expression Denial of Service (ReDoS) in cross-spawn (OSV lists a fix in 7.0.5). |
+    | ACTIVE | CRITICAL | VULNERABILITY | `npm:cross-spawn@7.0.3` | `GHSA-ghv9-86vm-4v8m` | cross-spawn: Command injection on Windows when spawning batch files (OSV lists a fix in 7.1.0). |
+    | ACTIVE | HIGH | VULNERABILITY | `npm:cross-spawn@7.0.3` | `GHSA-w3gc-668g-rf8f` | cross-spawn: Command injection on Windows when the command is not a plain program name or path (OSV lists a fix in 7.1.1). |
+    
+exit code: 1   elapsed: 2.41 s
+
+### uc2-mit
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head uc2-mit --files package-lock.json --policy policies/base.yml --json-out uc2-mit.json --offline
+    <!-- yztr-report -->
+    ## yztr Supply Chain Risk Report
+    
+    **Status:** PASSED (Exit Code 0) | **Active Findings:** 1 | **Suppressed:** 0
+    
+    | Status | Severity | Category | Package | Finding ID | Details |
+    | :--- | :--- | :--- | :--- | :--- | :--- |
+    | ACTIVE | LOW | VULNERABILITY | `npm:ms@2.1.3` | `VULN-OFFLINE-SKIP` | Skipped OSV lookup in offline mode; package not present in local H2 cache. |
+    
+exit code: 0   elapsed: 2.41 s
+
+### uc2-gpl
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head uc2-gpl --files package-lock.json --policy policies/base.yml --json-out uc2-gpl.json --md-out uc2-gpl.md --offline
+exit code: 1   elapsed: 2.57 s
+
+### uc3
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head uc3 --files requirements.txt --policy policies/base.yml --json-out uc3.json --md-out uc3.md --offline
+exit code: 1   elapsed: 2.74 s
+
+### uc4-active-waiver
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head uc1 --files package-lock.json --policy policies/active-waiver.yml --json-out uc4-active.json --md-out uc4-active.md --offline
+exit code: 0   elapsed: 2.54 s
+
+### uc4-expired-waiver
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head uc1 --files package-lock.json --policy policies/expired-waiver.yml --json-out uc4-expired.json --md-out uc4-expired.md --offline
+exit code: 1   elapsed: 2.65 s
+
+### uc4-duplicate-key
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head uc1 --files package-lock.json --policy policies/duplicate-key.yml --offline
+    [yztr ERROR] Invalid configuration or input: Failed to parse yztr-policy.yml: Duplicate field 'block_threshold' for `ObjectNode`: not allowed when `DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY` enabled
+     at [Source: (StringReader); line: 4, column: 18]
+exit code: 2   elapsed: 1.94 s
+
+### clean-diff
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head base --files package-lock.json --policy policies/base.yml --offline
+    <!-- yztr-report -->
+    ## yztr Supply Chain Risk Report
+    
+    **Status:** PASSED (Exit Code 0) | **Active Findings:** 0 | **Suppressed:** 0
+    
+    No supply chain risks detected in the analyzed dependency diff.
+    
+exit code: 0   elapsed: 2.37 s
+
+### missing-policy
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head uc1 --files package-lock.json --policy policies/no-such-policy.yml --offline
+    [yztr ERROR] Invalid configuration or input: Policy file not found: policies\no-such-policy.yml
+exit code: 2   elapsed: 1.68 s
+
+### unknown-ref
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base no-such-ref --head uc1 --files package-lock.json --policy policies/base.yml --offline
+    [yztr ERROR] Invalid configuration or input: Invalid Git ref: no-such-ref
+exit code: 2   elapsed: 1.94 s
+
+### determinism-repeat
+$ java -jar yztr.jar diff --repo demo-repo --cache-db cache/metadata --base base --head uc1 --files package-lock.json --policy policies/base.yml --json-out uc1-offline-repeat.json --offline
+    <!-- yztr-report -->
+    ## yztr Supply Chain Risk Report
+    
+    **Status:** BLOCKED (Exit Code 1) | **Active Findings:** 3 | **Suppressed:** 0
+    
+    | Status | Severity | Category | Package | Finding ID | Details |
+    | :--- | :--- | :--- | :--- | :--- | :--- |
+    | ACTIVE | HIGH | VULNERABILITY | `npm:cross-spawn@7.0.3` | `GHSA-3xgq-45jj-v275` | Regular Expression Denial of Service (ReDoS) in cross-spawn (OSV lists a fix in 7.0.5). |
+    | ACTIVE | CRITICAL | VULNERABILITY | `npm:cross-spawn@7.0.3` | `GHSA-ghv9-86vm-4v8m` | cross-spawn: Command injection on Windows when spawning batch files (OSV lists a fix in 7.1.0). |
+    | ACTIVE | HIGH | VULNERABILITY | `npm:cross-spawn@7.0.3` | `GHSA-w3gc-668g-rf8f` | cross-spawn: Command injection on Windows when the command is not a plain program name or path (OSV lists a fix in 7.1.1). |
+    
+exit code: 1   elapsed: 2.61 s
+
+### NFR-3 / FR-2.1 working tree check
+git status identical before and after all scans:
+    ?? WORKING-TREE-NOTE.txt
+
+### NFR-4 determinism check
+    2efe848fa3d513d99884c2c3396d1357fe868aeb747880b26d274972b9841661 *uc1-offline.json
+    2efe848fa3d513d99884c2c3396d1357fe868aeb747880b26d274972b9841661 *uc1-offline-repeat.json
+byte-identical: yes

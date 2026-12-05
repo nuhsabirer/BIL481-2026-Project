@@ -1,0 +1,1 @@
+[yztr ERROR] Invalid configuration or input: Invalid Git ref: no-such-ref

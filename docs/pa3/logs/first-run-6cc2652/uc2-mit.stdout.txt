@@ -1,0 +1,9 @@
+<!-- yztr-report -->
+## yztr Supply Chain Risk Report
+
+**Status:** PASSED (Exit Code 0) | **Active Findings:** 1 | **Suppressed:** 0
+
+| Status | Severity | Category | Package | Finding ID | Details |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| ACTIVE | LOW | VULNERABILITY | `npm:ms@2.1.3` | `VULN-OFFLINE-SKIP` | Skipped OSV lookup in offline mode; package not present in local H2 cache. |
+

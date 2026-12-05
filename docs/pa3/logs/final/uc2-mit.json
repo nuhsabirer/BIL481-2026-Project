@@ -1,0 +1,19 @@
+{
+  "blocked" : false,
+  "exitCode" : 0,
+  "findings" : [ {
+    "category" : "VULNERABILITY",
+    "ecosystem" : "npm",
+    "id" : "VULN-OFFLINE-SKIP",
+    "message" : "Skipped OSV lookup in offline mode; package not present in local H2 cache.",
+    "package" : "ms",
+    "severity" : "LOW",
+    "suppressed" : false,
+    "version" : "2.1.3"
+  } ],
+  "summary" : {
+    "active" : 1,
+    "suppressed" : 0,
+    "total" : 1
+  }
+}

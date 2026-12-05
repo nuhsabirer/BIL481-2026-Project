@@ -1,0 +1,113 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< tr.edu.etu.bil481.yztr:yztr >---------------------
+[INFO] Building yztr 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ yztr ---
+[INFO] Deleting <repo>\target
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ yztr ---
+[INFO] argLine set to -javaagent:C:\\Users\\Nuh\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\Nuh\\AppData\\Local\\Temp\\claude\\s\\441710059044\\scratchpad\\main-now\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ yztr ---
+[INFO] Copying 2 resources from resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ yztr ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 27 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ yztr ---
+[INFO] skip non existing resourceDirectory <repo>\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ yztr ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 17 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.3.0:test (default-test) @ yztr ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running acceptance.AcceptanceTest
+[ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 16.48 s <<< FAILURE! -- in acceptance.AcceptanceTest
+[ERROR] acceptance.AcceptanceTest.at4_uc4_activeSuppressionPassesAndExpiredSuppressionBlocks(Path) -- Time elapsed: 2.819 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+	at acceptance.AcceptanceTest.at4_uc4_activeSuppressionPassesAndExpiredSuppressionBlocks(AcceptanceTest.java:177)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running cache.H2MetadataCacheTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.477 s -- in cache.H2MetadataCacheTest
+[INFO] Running cli.CliMainTest
+<!-- yztr-report -->
+## yztr Supply Chain Risk Report
+
+**Status:** PASSED (Exit Code 0) | **Active Findings:** 0 | **Suppressed:** 0
+
+No supply chain risks detected in the analyzed dependency diff.
+
+[yztr ERROR] Invalid configuration or input: Policy file not found: C:\Users\Nuh\AppData\Local\Temp\junit-9977461036046212806\no-such-policy.yml
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.669 s -- in cli.CliMainTest
+[INFO] Running core.CoreModelsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in core.CoreModelsTest
+[INFO] Running core.PackageIdTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in core.PackageIdTest
+[INFO] Running diff.DiffAnalyzerTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.475 s -- in diff.DiffAnalyzerTest
+[INFO] Running diff.VersionComparatorTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in diff.VersionComparatorTest
+[INFO] Running license.SpdxLicenseEngineTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.381 s -- in license.SpdxLicenseEngineTest
+[INFO] Running orchestrator.ScanOrchestratorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.612 s -- in orchestrator.ScanOrchestratorTest
+[INFO] Running parser.JacksonParserTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in parser.JacksonParserTest
+[INFO] Running parser.LockfileParserTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in parser.LockfileParserTest
+[INFO] Running parser.PyPiLockfileParserTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.198 s -- in parser.PyPiLockfileParserTest
+[INFO] Running policy.PolicyEngineTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in policy.PolicyEngineTest
+[INFO] Running report.ReportGeneratorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in report.ReportGeneratorTest
+[INFO] Running typosquat.DistanceCalculatorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in typosquat.DistanceCalculatorTest
+[INFO] Running typosquat.TyposquattingEngineTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in typosquat.TyposquattingEngineTest
+[INFO] Running vuln.OsvVulnerabilityEngineTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.456 s -- in vuln.OsvVulnerabilityEngineTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   AcceptanceTest.at4_uc4_activeSuppressionPassesAndExpiredSuppressionBlocks:177 expected: <true> but was: <false>
+[INFO] 
+[ERROR] Tests run: 86, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  40.854 s
+[INFO] Finished at: 2026-12-05T22:27:31+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.3.0:test (default-test) on project yztr: There are test failures.
+[ERROR] 
+[ERROR] Please refer to <repo>\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

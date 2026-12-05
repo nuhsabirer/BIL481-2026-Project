@@ -1,0 +1,7 @@
+<!-- yztr-report -->
+## yztr Supply Chain Risk Report
+
+**Status:** PASSED (Exit Code 0) | **Active Findings:** 0 | **Suppressed:** 0
+
+No supply chain risks detected in the analyzed dependency diff.
+

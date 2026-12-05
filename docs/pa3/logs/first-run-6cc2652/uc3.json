@@ -1,0 +1,46 @@
+{
+  "blocked" : true,
+  "exitCode" : 1,
+  "findings" : [ {
+    "category" : "PARSER",
+    "ecosystem" : "PyPI",
+    "id" : "UNPINNED-flask",
+    "message" : "Dependency 'flask' does not specify one pinned registry version.",
+    "package" : "flask",
+    "severity" : "WARN",
+    "suppressed" : false,
+    "version" : "UNPINNED"
+  }, {
+    "category" : "LICENSE",
+    "ecosystem" : "PyPI",
+    "id" : "LIC-UNKNOWN-reqeusts",
+    "message" : "License metadata could not be resolved (UNKNOWN) in offline mode.",
+    "package" : "reqeusts",
+    "severity" : "MEDIUM",
+    "suppressed" : false,
+    "version" : "2.31.0"
+  }, {
+    "category" : "TYPOSQUATTING",
+    "ecosystem" : "PyPI",
+    "id" : "TYPOSQUAT-reqeusts",
+    "message" : "Package 'reqeusts' closely resembles popular package 'requests' (edit distance=1).",
+    "package" : "reqeusts",
+    "severity" : "CRITICAL",
+    "suppressed" : false,
+    "version" : "2.31.0"
+  }, {
+    "category" : "VULNERABILITY",
+    "ecosystem" : "PyPI",
+    "id" : "VULN-OFFLINE-SKIP",
+    "message" : "Skipped OSV lookup in offline mode; package not present in local H2 cache.",
+    "package" : "reqeusts",
+    "severity" : "LOW",
+    "suppressed" : false,
+    "version" : "2.31.0"
+  } ],
+  "summary" : {
+    "active" : 4,
+    "suppressed" : 0,
+    "total" : 4
+  }
+}

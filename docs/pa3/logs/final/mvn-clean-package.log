@@ -1,0 +1,116 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< tr.edu.etu.bil481.yztr:yztr >---------------------
+[INFO] Building yztr 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ yztr ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ yztr ---
+[INFO] argLine set to -javaagent:C:\\Users\\Nuh\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\Nuh\\AppData\\Local\\Temp\\claude\\s\\441710059044\\scratchpad\\fixwork\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ yztr ---
+[INFO] Copying 2 resources from resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ yztr ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 27 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ yztr ---
+[INFO] skip non existing resourceDirectory <repo>\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ yztr ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 17 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.3.0:test (default-test) @ yztr ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running acceptance.AcceptanceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.77 s -- in acceptance.AcceptanceTest
+[INFO] Running cache.H2MetadataCacheTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.125 s -- in cache.H2MetadataCacheTest
+[INFO] Running cli.CliMainTest
+<!-- yztr-report -->
+## yztr Supply Chain Risk Report
+
+**Status:** PASSED (Exit Code 0) | **Active Findings:** 0 | **Suppressed:** 0
+
+No supply chain risks detected in the analyzed dependency diff.
+
+[yztr ERROR] Invalid configuration or input: Policy file not found: C:\Users\Nuh\AppData\Local\Temp\junit-4216585919951555018\no-such-policy.yml
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.911 s -- in cli.CliMainTest
+[INFO] Running core.CoreModelsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in core.CoreModelsTest
+[INFO] Running core.PackageIdTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in core.PackageIdTest
+[INFO] Running diff.DiffAnalyzerTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.281 s -- in diff.DiffAnalyzerTest
+[INFO] Running diff.VersionComparatorTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in diff.VersionComparatorTest
+[INFO] Running license.SpdxLicenseEngineTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.130 s -- in license.SpdxLicenseEngineTest
+[INFO] Running orchestrator.ScanOrchestratorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.200 s -- in orchestrator.ScanOrchestratorTest
+[INFO] Running parser.JacksonParserTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in parser.JacksonParserTest
+[INFO] Running parser.LockfileParserTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in parser.LockfileParserTest
+[INFO] Running parser.PyPiLockfileParserTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.261 s -- in parser.PyPiLockfileParserTest
+[INFO] Running policy.PolicyEngineTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in policy.PolicyEngineTest
+[INFO] Running report.ReportGeneratorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in report.ReportGeneratorTest
+[INFO] Running typosquat.DistanceCalculatorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in typosquat.DistanceCalculatorTest
+[INFO] Running typosquat.TyposquattingEngineTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in typosquat.TyposquattingEngineTest
+[INFO] Running vuln.OsvVulnerabilityEngineTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.415 s -- in vuln.OsvVulnerabilityEngineTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 88, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ yztr ---
+[INFO] Loading execution data file <repo>\target\jacoco.exec
+[INFO] Analyzed bundle 'yztr' with 39 classes
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ yztr ---
+[INFO] Building jar: <repo>\target\yztr-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- shade:3.6.0:shade (default) @ yztr ---
+[INFO] Including com.fasterxml.jackson.core:jackson-databind:jar:2.23.0 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-annotations:jar:2.23 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-core:jar:2.23.0 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:jar:2.23.0 in the shaded jar.
+[INFO] Including org.yaml:snakeyaml:jar:2.5 in the shaded jar.
+[INFO] Including org.tomlj:tomlj:jar:1.1.1 in the shaded jar.
+[INFO] Including org.antlr:antlr4-runtime:jar:4.11.1 in the shaded jar.
+[INFO] Including org.checkerframework:checker-qual:jar:3.21.2 in the shaded jar.
+[INFO] Including org.apache.maven:maven-artifact:jar:3.9.16 in the shaded jar.
+[INFO] Including org.codehaus.plexus:plexus-utils:jar:3.6.1 in the shaded jar.
+[INFO] Including us.springett:cvss-calculator:jar:1.5.1 in the shaded jar.
+[INFO] Including com.h2database:h2:jar:2.4.240 in the shaded jar.
+[INFO] Including info.picocli:picocli:jar:4.7.6 in the shaded jar.
+[WARNING] antlr4-runtime-4.11.1.jar, checker-qual-3.21.2.jar, cvss-calculator-1.5.1.jar, h2-2.4.240.jar, jackson-annotations-2.23.jar, jackson-core-2.23.0.jar, jackson-databind-2.23.0.jar, jackson-dataformat-yaml-2.23.0.jar, maven-artifact-3.9.16.jar, picocli-4.7.6.jar, plexus-utils-3.6.1.jar, snakeyaml-2.5.jar, tomlj-1.1.1.jar, yztr-0.0.1-SNAPSHOT.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  42.391 s
+[INFO] Finished at: 2026-12-05T22:47:20+03:00
+[INFO] ------------------------------------------------------------------------

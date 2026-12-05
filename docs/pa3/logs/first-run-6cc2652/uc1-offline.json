@@ -1,0 +1,37 @@
+{
+  "blocked" : true,
+  "exitCode" : 1,
+  "findings" : [ {
+    "category" : "VULNERABILITY",
+    "ecosystem" : "npm",
+    "id" : "GHSA-3xgq-45jj-v275",
+    "message" : "Regular Expression Denial of Service (ReDoS) in cross-spawn (OSV lists a fix in 7.0.5).",
+    "package" : "cross-spawn",
+    "severity" : "HIGH",
+    "suppressed" : false,
+    "version" : "7.0.3"
+  }, {
+    "category" : "VULNERABILITY",
+    "ecosystem" : "npm",
+    "id" : "GHSA-ghv9-86vm-4v8m",
+    "message" : "cross-spawn: Command injection on Windows when spawning batch files (OSV lists a fix in 7.1.0).",
+    "package" : "cross-spawn",
+    "severity" : "CRITICAL",
+    "suppressed" : false,
+    "version" : "7.0.3"
+  }, {
+    "category" : "VULNERABILITY",
+    "ecosystem" : "npm",
+    "id" : "GHSA-w3gc-668g-rf8f",
+    "message" : "cross-spawn: Command injection on Windows when the command is not a plain program name or path (OSV lists a fix in 7.1.1).",
+    "package" : "cross-spawn",
+    "severity" : "HIGH",
+    "suppressed" : false,
+    "version" : "7.0.3"
+  } ],
+  "summary" : {
+    "active" : 3,
+    "suppressed" : 0,
+    "total" : 3
+  }
+}
