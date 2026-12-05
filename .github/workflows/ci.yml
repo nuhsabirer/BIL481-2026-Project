@@ -26,7 +26,6 @@ jobs:
           cache: maven
 
       - name: Build, test, and package fat JAR
-        working-directory: yztr
         run: mvn clean package
 
       - name: Run yztr PR diff check
@@ -34,14 +33,35 @@ jobs:
         id: yztr_scan
         continue-on-error: true
         run: |
-          java -jar yztr/target/yztr.jar diff \
-            --base "origin/${{ github.base_ref }}" \
+          BASE_REF="origin/${{ github.base_ref }}"
+          CANDIDATES=$(git diff --name-only "$BASE_REF" HEAD | grep -E '(^|/)(package-lock\.json|requirements\.txt|poetry\.lock|uv\.lock|bom\.json|cyclonedx\.json)$' || true)
+
+          if [ -z "$CANDIDATES" ]; then
+            CANDIDATES=$(git ls-files | grep -E '(^|/)(package-lock\.json|requirements\.txt|poetry\.lock|uv\.lock|bom\.json|cyclonedx\.json)$' || true)
+          fi
+
+          if [ -z "$CANDIDATES" ]; then
+            echo "Taranacak kilit dosyası bulunamadı, tarama atlanıyor."
+            echo "exit_code=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          FILES_CSV=$(echo "$CANDIDATES" | paste -sd "," -)
+          echo "Taranan dosyalar: $FILES_CSV"
+
+          set +e
+          java -jar target/yztr.jar diff \
+            --base "$BASE_REF" \
             --head "HEAD" \
-            --files "package-lock.json" \
+            --files "$FILES_CSV" \
             --policy "yztr-policy.yml" \
             --json-out yztr-report.json \
             --md-out yztr-report.md
-          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          EXIT_CODE=$?
+          set -e
+
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          exit 0
 
       - name: Upsert idempotent PR comment
         if: github.event_name == 'pull_request' && always()
