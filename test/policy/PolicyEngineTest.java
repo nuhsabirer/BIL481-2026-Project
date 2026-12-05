@@ -13,6 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -87,5 +88,33 @@ class PolicyEngineTest {
         assertEquals(1, blockedResult.exitCode());
         assertTrue(blockedResult.isBlocked());
         assertFalse(blockedResult.isSuppressed(highCve));
+    }
+
+    @Test
+    void evaluate_matchesSuppressionAgainstAdvisoryAliases() {
+        PolicyEngine engine = new PolicyEngine();
+        // OSV reports CVE-2024-21538 under its GHSA identifier and keeps the CVE as an alias.
+        Finding ghsa = new Finding("GHSA-3xgq-45jj-v275", new PackageId("npm", "cross-spawn", "7.0.3"),
+                "VULNERABILITY", "HIGH", "ReDoS", Set.of("CVE-2024-21538"));
+        PolicyConfig config = new PolicyConfig(
+                "LicenseRef-Proprietary", "DISTRIBUTED_BINARY", "HIGH", "MEDIUM", 2.0,
+                List.of(new SuppressionRule("CVE-2024-21538", "cross-spawn", LocalDate.of(2027, 1, 31), "waiver")));
+
+        PolicyResult result = engine.evaluate(List.of(ghsa), config, LocalDate.of(2026, 12, 1));
+
+        assertTrue(result.isSuppressed(ghsa));
+        assertEquals(0, result.exitCode());
+    }
+
+    @Test
+    void parsePolicyYaml_rejectsDuplicateKeys() {
+        PolicyEngine engine = new PolicyEngine();
+
+        assertThrows(PolicyEngine.PolicyConfigurationException.class, () -> engine.parsePolicyYaml("""
+                project_license: MIT
+                distribution_mode: INTERNAL
+                block_threshold: HIGH
+                block_threshold: LOW
+                """));
     }
 }

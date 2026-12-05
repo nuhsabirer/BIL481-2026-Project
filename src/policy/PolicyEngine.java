@@ -1,5 +1,6 @@
 package policy;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -29,7 +30,9 @@ public class PolicyEngine {
     private final ObjectMapper yamlMapper;
 
     public PolicyEngine() {
-        this.yamlMapper = new ObjectMapper(new YAMLFactory());
+        // A duplicate key would silently override the first value, so reject it (AC-4.2).
+        this.yamlMapper = new ObjectMapper(new YAMLFactory())
+                .enable(DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY);
     }
 
     public PolicyConfig loadPolicy(Path policyPath) {
@@ -121,7 +124,7 @@ public class PolicyEngine {
         return new PolicyResult(findings, suppressedIds, blocked ? 1 : 0);
     }
 
-private boolean isMatchedByActiveRule(Finding finding, List<SuppressionRule> rules, LocalDate today) {
+    private boolean isMatchedByActiveRule(Finding finding, List<SuppressionRule> rules, LocalDate today) {
         if (finding == null || rules == null) {
             return false;
         }
@@ -129,9 +132,12 @@ private boolean isMatchedByActiveRule(Finding finding, List<SuppressionRule> rul
             if (rule == null || !rule.isActive(today)) {
                 continue;
             }
-            boolean idMatches = rule.findingId() != null
-                    && finding.id() != null
-                    && rule.findingId().trim().equalsIgnoreCase(finding.id().trim());
+            // OSV reports an advisory under one ID (often GHSA) and keeps the others (CVE, PYSEC)
+            // as aliases, so a rule written for any of them must match.
+            String ruleId = rule.findingId() == null ? null : rule.findingId().trim();
+            boolean idMatches = ruleId != null
+                    && ((finding.id() != null && ruleId.equalsIgnoreCase(finding.id().trim()))
+                        || finding.aliases().stream().anyMatch(alias -> ruleId.equalsIgnoreCase(alias.trim())));
 
             boolean packageMatches = (rule.packageName() == null || rule.packageName().isBlank())
                     || (finding.packageId() != null
