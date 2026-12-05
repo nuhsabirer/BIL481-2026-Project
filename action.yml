@@ -30,7 +30,7 @@ runs:
         if [ "${{ inputs.offline }}" = "true" ]; then
           OFFLINE_FLAG="--offline"
         fi
-        java -jar "${{ github.action_path }}/yztr/target/yztr.jar" diff \
+        java -jar "${{ github.action_path }}/target/yztr.jar" diff \
           --base "${{ inputs.base-ref }}" \
           --head "${{ inputs.head-ref }}" \
           --files "${{ inputs.files }}" \
