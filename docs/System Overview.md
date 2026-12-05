@@ -23,7 +23,7 @@ The architecture follows four rules:
 
 | Component | Path | Responsibility | Requirements |
 | --- | --- | --- | --- |
-| GitHub integration | `.github/workflows/ci.yml`, `action.yml` | One job builds and tests the JAR on every push. On a pull request it scans the dependency files present at either ref, updates the single PR comment, and fails with the scanner's exit code. The composite action runs the built CLI with explicit file paths. | FR-8.1 |
+| GitHub integration | `.github/workflows/ci.yml`, `action.yml` | One job builds and tests the JAR on every push. On a pull request it scans the dependency files the pull request changes (or, if it changes none, every tracked dependency file), updates the single PR comment, and fails with the scanner's exit code. The composite action runs the built CLI with explicit file paths. | FR-8.1 |
 | CLI | `src/cli/` | Validates arguments and Git refs and returns the exit code. | FR-7.1 |
 | Orchestrator | `src/orchestrator/` | Selects parsers, coordinates the scan, and combines findings. | |
 | Parsers | `src/parser/` | Read dependency files and the licenses declared in npm lockfiles or CycloneDX SBOMs. Shared readers load JSON metadata and YAML policy. | FR-1.1, FR-1.2 |
@@ -35,7 +35,7 @@ The architecture follows four rules:
 | Report generator | `src/report/` | Produces sorted JSON and Markdown that show each finding as ACTIVE or SUPPRESSED. | FR-8.1, NFR-4 |
 | Models and local cache | `src/core/`, `src/cache/` | Define shared records and persist OSV payloads and resolved SPDX licenses in embedded H2. | NFR-1, NFR-4 |
 
-1. The CLI validates both refs and reads the dependency files to scan from `--files`. In CI, the workflow passes the supported dependency files that exist at either ref.
+1. The CLI validates both refs and reads the dependency files to scan from `--files`. In CI, the workflow passes the supported dependency files changed by the pull request; if there are none, it passes every tracked one, and it skips the scan when the repository has no dependency file.
 2. The orchestrator loads `yztr-policy.yml`, parses the dependency files at each ref, and records parser warnings such as unpinned entries in `requirements.txt`.
 3. OSV and license checks run for added, upgraded, and downgraded dependencies. The license engine can use an SPDX identifier or expression declared in an npm lockfile or CycloneDX SBOM. Typosquatting and registry existence checks cover newly introduced npm and PyPI package names.
 4. The policy engine marks a finding as suppressed when a rule matches its ID or one of its aliases (for example a CVE number for a GHSA advisory) and the rule's `expires_at` date has not passed. The scan blocks, with exit code 1, when an active finding is at or above `block_threshold`. An invalid policy file, including one with duplicate keys, is a tool error (exit code 2).
