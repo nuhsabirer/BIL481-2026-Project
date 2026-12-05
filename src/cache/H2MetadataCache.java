@@ -106,7 +106,9 @@ public class H2MetadataCache implements VulnerabilityCache {
         if (normalized.indexOf(';') >= 0) {
             throw new IllegalArgumentException("The cache path must not contain semicolons.");
         }
-        return "jdbc:h2:file:" + normalized;
+        // Each lookup opens its own connection; without DB_CLOSE_DELAY, H2 closes and reopens the
+        // database file every time, which made a 2,000-package scan take minutes (NFR-1).
+        return "jdbc:h2:file:" + normalized + ";DB_CLOSE_DELAY=-1";
     }
 
     private void initSchema() {
