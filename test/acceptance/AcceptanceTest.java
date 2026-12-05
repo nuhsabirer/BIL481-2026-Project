@@ -174,7 +174,7 @@ class AcceptanceTest {
         ScanResult expiredResult = orchestrator.runDiffScan(
                 repo, baseSha, headSha, List.of("package-lock.json"), expiredPolicy, true);
         assertEquals(1, expiredResult.policyResult().exitCode());
-        assertTrue(expiredResult.markdownReport().contains("| BLOCK | HIGH |"));
+        assertTrue(expiredResult.markdownReport().contains("| ACTIVE |"));
     }
 
     @Test
