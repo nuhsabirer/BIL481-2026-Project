@@ -121,14 +121,23 @@ public class PolicyEngine {
         return new PolicyResult(findings, suppressedIds, blocked ? 1 : 0);
     }
 
-    private boolean isMatchedByActiveRule(Finding finding, List<SuppressionRule> rules, LocalDate today) {
+private boolean isMatchedByActiveRule(Finding finding, List<SuppressionRule> rules, LocalDate today) {
+        if (finding == null || rules == null) {
+            return false;
+        }
         for (SuppressionRule rule : rules) {
-            if (!rule.isActive(today)) {
+            if (rule == null || !rule.isActive(today)) {
                 continue;
             }
-            boolean idMatches = rule.findingId().equalsIgnoreCase(finding.id());
-            boolean packageMatches = rule.packageName().isEmpty()
-                    || rule.packageName().equalsIgnoreCase(finding.packageId().name());
+            boolean idMatches = rule.findingId() != null
+                    && finding.id() != null
+                    && rule.findingId().trim().equalsIgnoreCase(finding.id().trim());
+
+            boolean packageMatches = (rule.packageName() == null || rule.packageName().isBlank())
+                    || (finding.packageId() != null
+                        && finding.packageId().name() != null
+                        && rule.packageName().trim().equalsIgnoreCase(finding.packageId().name().trim()));
+
             if (idMatches && packageMatches) {
                 return true;
             }
